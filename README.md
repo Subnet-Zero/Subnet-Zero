@@ -12,11 +12,19 @@ brauchen. Vielleicht passen sie auch zu dir, vielleicht nimmst du dir nur eine I
   <tr>
     <td align="center" width="20%"><a href="https://github.com/sty-re/styr"><img src="assets/styr.svg" width="72" alt=""></a><br><b>Styr</b><br><sub>Einkauf, Vorrat, Essen</sub></td>
     <td align="center" width="20%"><a href="https://github.com/sty-re/pleje"><img src="assets/pleje.svg" width="72" alt=""></a><br><b>Pleje</b><br><sub>Was im Haus dran ist</sub></td>
-    <td align="center" width="20%"><a href="https://github.com/sty-re/vink"><img src="assets/vink.svg" width="72" alt=""></a><br><b>Vink</b><br><sub>Alarme, die ankommen</sub></td>
-    <td align="center" width="20%"><a href="https://github.com/sty-re/klap"><img src="assets/klap.svg" width="72" alt=""></a><br><b>Klap</b><br><sub>Nachrichten auf die Tafel</sub></td>
+    <td align="center" width="20%"><a href="https://github.com/sty-re/vink"><img src="assets/vink.svg" width="72" alt=""></a><br><b>Vink</b><br><sub>Alarm</sub></td>
+    <td align="center" width="20%"><a href="https://github.com/sty-re/klap"><img src="assets/klap.svg" width="72" alt=""></a><br><b>Klap</b><br><sub>Zeug aufs Flipdot</sub></td>
     <td align="center" width="20%"><a href="https://github.com/sty-re/torterei"><img src="assets/torterei.svg" width="72" alt=""></a><br><b>Torterei</b><br><sub>Kunden- und Tortenbuch</sub></td>
   </tr>
 </table>
+
+Die Namen sind dänisch, und jeder sagt, was die App tut:
+
+- **Styr** heißt Steuerung. *Have styr på noget* bedeutet „etwas im Griff haben“.
+- **Pleje** heißt Pflege, als Verb pflegen und warten.
+- **Vink** ist ein Wink: ein Zeichen, ein Hinweis. *Vinke* heißt winken.
+- **Klap** ist die Klappe, und genau daraus besteht eine Flipdot-Tafel.
+- **Torterei** ist die Ausnahme und kein Dänisch: Torte und „-erei“, wie Bäckerei, nach dem Namen der Manufaktur.
 
 Jede läuft für sich, aber richtig gut werden sie zusammen. Alle teilen dasselbe Gerüst: SvelteKit, ein Docker-Container,
 dieselbe Anmeldung über OpenID Connect, eine echte App auf dem Home-Bildschirm von iPhone und iPad ohne App Store,

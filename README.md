@@ -1,10 +1,7 @@
 ### Moin
 
-Tagsüber mach' ich Dinge bei [AS9136](https://github.com/wobcom).
-Abends verschlimmbessere ich unser Zuhause. Dabei sind fünf Apps entstanden, gebaut genau so, wie wir sie
-brauchen. Vielleicht passen sie auch zu dir, vielleicht nimmst du dir nur eine Idee mit. Beides freut mich.
-
----
+Tagsüber mach' ich Dinge bei [AS9136](https://github.com/wobcom). Abends bastel ich an unserem Zuhause.
+Dabei sind ein paar Apps entstanden, die wir jeden Tag benutzen.
 
 <h2 align="center">Fünf Apps, ein Haus</h2>
 
@@ -18,65 +15,43 @@ brauchen. Vielleicht passen sie auch zu dir, vielleicht nimmst du dir nur eine I
   </tr>
 </table>
 
-Die Namen sind dänisch, und jeder sagt, was die App tut:
+Die Namen sind dänisch.
 
-- **Styr** heißt Steuerung. *Have styr på noget* bedeutet „etwas im Griff haben“.
-- **Pleje** heißt Pflege, als Verb pflegen und warten.
-- **Vink** ist ein Wink: ein Zeichen, ein Hinweis. *Vinke* heißt winken.
-- **Klap** ist die Klappe, und genau daraus besteht eine Flipdot-Tafel.
-- **Torterei** ist die Ausnahme und kein Dänisch: Torte und „-erei“, wie Bäckerei, nach dem Namen der Manufaktur.
+- **Styr** heißt Steuerung. *Have styr på noget* sagt man, wenn man etwas im Griff hat.
+- **Pleje** heißt Pflege.
+- **Vink** heißt Wink oder Hinweis.
+- **Klap** heißt Klappe. Davon hat unsere Flipdot-Tafel 1840 Stück.
+- **Torterei** ist kein Dänisch. So heißt die Tortenmanufaktur, deren Kundenbuch die App führt.
 
-Jede läuft für sich, aber richtig gut werden sie zusammen. Alle teilen dasselbe Gerüst: SvelteKit, ein Docker-Container,
-dieselbe Anmeldung über OpenID Connect, eine echte App auf dem Home-Bildschirm von iPhone und iPad ohne App Store,
-Push-Mitteilungen und Metriken für Grafana. Wer eine baut, hat die nächste schon halb fertig.
+Gebaut sind alle gleich, mit SvelteKit in Docker, Anmeldung per OpenID Connect, Push und Metriken.
+Auf iPhone und iPad liegen sie als Web-App auf dem Home-Bildschirm.
 
-### Wie sie ineinandergreifen
+### Wie sie zusammenhängen
 
-**🛒 Styr weiß, was im Haus ist. Pleje weiß, was das Haus braucht.**
-Pleje liest alle Batteriestände aus Home Assistant (Battery Notes), zählt die Zellen, die bald fällig sind,
-zieht ab, was laut Styr noch in der Schublade liegt, und setzt nur den Rest auf die Einkaufsliste.
-Tauschst du eine Batterie, bucht Pleje sie in Styr aus. Du kaufst nie wieder CR2032 auf Verdacht.
+- Pleje liest die Batteriestände aus Home Assistant und gleicht sie mit dem Vorrat in Styr ab. Was fehlt, setzt ein Knopf auf die Einkaufsliste. Nach einem Wechsel bucht Pleje die Batterie in Styr aus.
+- Wartung richtet sich nach Zählern aus Home Assistant, etwa Getränke bis zum Entkalken oder Läufe der Spülmaschine. Springt ein Zähler zurück, trägt Pleje die Wartung selbst als erledigt ein.
+- Pleje schreibt Metriken, vmalert macht daraus Alarme, Vink schickt sie aufs Handy. Ist das Problem behoben, verschwindet die Mitteilung wieder.
+- Klap schreibt über Home Assistant auf die Flipdot-Tafel. Ruhezeiten und Vorrang regelt die Integration [fluepdot-ha](https://github.com/Subnet-Zero/fluepdot-ha).
+- Torterei hängt an nichts davon, teilt aber das Gerüst.
 
-**🔧 Pleje rechnet mit echten Werten statt mit dem Kalender.**
-Entkalken nach Getränken der Kaffeemaschine, Filter nach Betriebsstunden der Wärmepumpe, Spülmaschine nach Läufen:
-Alles, was Home Assistant zählt, wird zur Fälligkeit. Springt ein Zähler zurück, trägt Pleje „erledigt“ von selbst ein.
-
-**🔔 Vink macht aus deinem Monitoring etwas, das man auf dem Handy erträgt.**
-Pleje meldet Überfälliges als Metrik, deine Alarmregeln entscheiden, Vink stellt zu: eine Mitteilung, die sich von
-selbst wieder wegräumt, wenn das Problem weg ist, mit Verlauf und Stummschalten für eine Stunde oder bis morgen.
-Fällt das Monitoring selbst aus, springt Home Assistant als Ersatzweg ein.
-
-**🟩 Klap bringt alles an die Wand.**
-Wer eine [fluepdot](https://github.com/Fluepke/fluepdot)-Tafel hat, schreibt mit Klap vom Sofa aus Text, Symbole und Zeichnungen darauf.
-Über [fluepdot-ha](https://github.com/Subnet-Zero/fluepdot-ha) gelten Ruhezeiten, und wichtige Meldungen haben Vorrang.
-
-**🎂 Torterei führt das Buch für eine kleine Tortenmanufaktur.**
-Kunden, Termine im Kalender und jede Torte mit Fotos, auf demselben Gerüst wie Styr. Das Beispiel dafür, dass aus
-„nur kurz eine Liste“ schnell eine richtige App wird, wenn das Fundament schon steht.
-
-**✨ Und was als Nächstes kommt:** Vink schreibt den Wasseralarm auf die Tafel. Styr meldet „Essen ist fertig“, wenn der Timer im Kochmodus abläuft.
-Pleje zeigt die Anleitung aus Paperless direkt neben der Aufgabe.
+Geplant ist, dass Vink und Styr auf die Tafel schreiben, Alarme und den Küchentimer. Pleje soll Anleitungen aus Paperless zeigen.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/zusammenspiel-dunkel.svg">
-    <img src="assets/zusammenspiel-hell.svg" width="100%" alt="Home Assistant liefert Zähler und Batterien an Pleje und die Liste an Styr, VictoriaMetrics liefert Läufe an Pleje und Alarme an Vink, Pleje und Styr teilen den Batterievorrat, Klap schreibt über Home Assistant auf die Tafel. Bald schreiben auch Styr und Vink auf die Tafel. Alle fünf teilen ein Gerüst.">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/zusammenspiel-dunkel.svg?v=2">
+    <img src="assets/zusammenspiel-hell.svg?v=2" width="100%" alt="Home Assistant liefert Zähler und Batterien an Pleje und die Liste an Styr, VictoriaMetrics liefert Läufe an Pleje und Alarme an Vink, Pleje und Styr teilen den Batterievorrat, Klap schreibt über Home Assistant auf die Tafel. Bald schreiben auch Styr und Vink auf die Tafel. Alle fünf teilen ein Gerüst.">
   </picture>
 </p>
 
-### Was du mitbringen solltest
+### Voraussetzungen
 
-| Du hast … | … dann bekommst du |
+| Vorhanden | Dann geht |
 |---|---|
-| **nur Home Assistant** | Styr komplett. Pleje mit Zeitplänen, Zählern und Batterien. Klap, wenn eine Flipdot-Tafel dranhängt. |
-| **+ VictoriaMetrics oder Prometheus** | Pleje zählt Läufe und Betriebsstunden seit dem letzten Erledigen und erkennt Erledigtes von selbst. Alles schreibt eigene Metriken für deine Dashboards. |
-| **+ vmalert oder Alertmanager** | Vink: Push-Mitteilungen für alle Alarme, auch die von Pleje. Pleje zeigt Funkgeräte, die verstummt sind. |
-| **+ InfluxDB statt Prometheus** | Noch nicht. Bei uns läuft VictoriaMetrics, ein Anschluss an InfluxDB wäre aber der naheliegende nächste Schritt. |
+| Home Assistant | Styr, Pleje mit Zeitplänen, Zählern und Batterien, Klap mit einer Flipdot-Tafel |
+| VictoriaMetrics oder Prometheus | Pleje zählt Läufe seit der letzten Wartung |
+| vmalert oder Alertmanager | Vink |
+| InfluxDB | noch nicht |
 
-Nichts davon ist ein fertiges Produkt mit Support. Es sind die Apps, mit denen wir jeden Tag leben, offen gelegt.
-Issues, Ideen und Forks sind willkommen.
+Fertige Produkte sind das nicht. Wir benutzen sie, und vielleicht kann jemand etwas davon gebrauchen.
 
-<p align="center">
-  <a href="https://www.marienfeldt.net">marienfeldt.net</a> ·
-  <sub>Viel davon entsteht zusammen mit <a href="https://claude.com/claude-code">Claude Code</a>, und mit Kaffee.</sub>
-</p>
+<p align="center"><sub><a href="https://www.marienfeldt.net">marienfeldt.net</a> · gebaut mit Claude Code</sub></p>
